@@ -1,3 +1,4 @@
+'use client';
 import { PageHeader } from '@/components/page-header';
 import {
   Card,
@@ -16,9 +17,11 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { mockGeneralLedger } from '@/lib/data';
+import Link from 'next/link';
 
 export default function GeneralLedgerPage() {
-  const { accountName, entries, openingBalance, closingBalance } = mockGeneralLedger;
+  const { accountName, entries, openingBalance, closingBalance } =
+    mockGeneralLedger;
 
   return (
     <>
@@ -29,7 +32,9 @@ export default function GeneralLedgerPage() {
       <Card>
         <CardHeader>
           <CardTitle>دفتر الأستاذ: {accountName}</CardTitle>
-          <CardDescription>للفترة من 1 مايو 2024 إلى 31 مايو 2024</CardDescription>
+          <CardDescription>
+            للفترة من 1 مايو 2024 إلى 31 مايو 2024
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -43,31 +48,60 @@ export default function GeneralLedgerPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-                <TableRow>
-                    <TableCell colSpan={4} className="font-medium">رصيد افتتاحي</TableCell>
-                    <TableCell className="text-left font-mono">{openingBalance.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                </TableRow>
+              <TableRow>
+                <TableCell colSpan={4} className="font-medium">
+                  رصيد افتتاحي
+                </TableCell>
+                <TableCell className="text-left font-mono">
+                  {openingBalance.toLocaleString('ar-SA', {
+                    style: 'currency',
+                    currency: 'SAR',
+                  })}
+                </TableCell>
+              </TableRow>
               {entries.map((entry) => (
                 <TableRow key={entry.id}>
                   <TableCell>{entry.date}</TableCell>
-                  <TableCell>{entry.description}</TableCell>
+                  <TableCell>
+                    <Link href="#" className="text-primary hover:underline">
+                      {entry.description}
+                    </Link>
+                  </TableCell>
                   <TableCell className="text-left font-mono text-green-600">
-                    {entry.debit > 0 ? entry.debit.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' }) : '-'}
+                    {entry.debit > 0
+                      ? entry.debit.toLocaleString('ar-SA', {
+                          style: 'currency',
+                          currency: 'SAR',
+                        })
+                      : '-'}
                   </TableCell>
                   <TableCell className="text-left font-mono text-red-600">
-                    {entry.credit > 0 ? entry.credit.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' }) : '-'}
+                    {entry.credit > 0
+                      ? entry.credit.toLocaleString('ar-SA', {
+                          style: 'currency',
+                          currency: 'SAR',
+                        })
+                      : '-'}
                   </TableCell>
                   <TableCell className="text-left font-mono">
-                    {entry.balance.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                    {entry.balance.toLocaleString('ar-SA', {
+                      style: 'currency',
+                      currency: 'SAR',
+                    })}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
             <TableFooter>
               <TableRow>
-                <TableCell colSpan={4} className="font-bold">الرصيد الختامي</TableCell>
+                <TableCell colSpan={4} className="font-bold">
+                  الرصيد الختامي
+                </TableCell>
                 <TableCell className="text-left font-bold font-mono">
-                  {closingBalance.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                  {closingBalance.toLocaleString('ar-SA', {
+                    style: 'currency',
+                    currency: 'SAR',
+                  })}
                 </TableCell>
               </TableRow>
             </TableFooter>
