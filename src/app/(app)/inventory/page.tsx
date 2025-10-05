@@ -68,15 +68,15 @@ export default function InventoryPage() {
                   <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell>{item.quantity}</TableCell>
                   <TableCell className="text-left font-mono">
-                    {item.costPrice.toLocaleString('ar-SA', {
+                    {item.costPrice.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                   <TableCell className="text-left font-mono">
-                    {item.sellingPrice.toLocaleString('ar-SA', {
+                    {item.sellingPrice.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                   <TableCell>

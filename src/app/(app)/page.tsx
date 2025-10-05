@@ -113,7 +113,7 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">150,000.00 ر.س</div>
+            <div className="text-2xl font-bold">150,000.00 ج.م</div>
             <p className="text-xs text-muted-foreground">
               +2.1% عن الشهر الماضي
             </p>
@@ -127,7 +127,7 @@ export default function DashboardPage() {
             <Receipt className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">50,000.00 ر.س</div>
+            <div className="text-2xl font-bold">50,000.00 ج.م</div>
             <p className="text-xs text-muted-foreground">
               +5.4% عن الشهر الماضي
             </p>
@@ -141,7 +141,7 @@ export default function DashboardPage() {
             <Receipt className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">55,000.00 ر.س</div>
+            <div className="text-2xl font-bold">55,000.00 ج.م</div>
             <p className="text-xs text-muted-foreground">+12 فاتورة جديدة</p>
           </CardContent>
         </Card>
@@ -153,7 +153,7 @@ export default function DashboardPage() {
             <ShoppingCart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">28,500.00 ر.س</div>
+            <div className="text-2xl font-bold">28,500.00 ج.م</div>
             <p className="text-xs text-muted-foreground">+8 فواتير جديدة</p>
           </CardContent>
         </Card>

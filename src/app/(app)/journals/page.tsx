@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PageHeader } from '@/components/page-header';
@@ -104,9 +105,9 @@ export default function JournalsPage() {
                       </Badge>
                     </div>
                     <div className="font-mono flex-1 text-left">
-                      {entry.totalAmount.toLocaleString('ar-SA', {
+                      {entry.totalAmount.toLocaleString('ar-EG', {
                         style: 'currency',
-                        currency: 'SAR',
+                        currency: 'EGP',
                       })}
                     </div>
                   </div>
@@ -142,17 +143,17 @@ export default function JournalsPage() {
                             <TableCell>{detail.accountName}</TableCell>
                             <TableCell className="text-left font-mono">
                               {detail.debit > 0
-                                ? detail.debit.toLocaleString('ar-SA', {
+                                ? detail.debit.toLocaleString('ar-EG', {
                                     style: 'currency',
-                                    currency: 'SAR',
+                                    currency: 'EGP',
                                   })
                                 : '-'}
                             </TableCell>
                             <TableCell className="text-left font-mono">
                               {detail.credit > 0
-                                ? detail.credit.toLocaleString('ar-SA', {
+                                ? detail.credit.toLocaleString('ar-EG', {
                                     style: 'currency',
-                                    currency: 'SAR',
+                                    currency: 'EGP',
                                   })
                                 : '-'}
                             </TableCell>

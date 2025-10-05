@@ -234,7 +234,7 @@ export default function NewPurchaseInvoicePage() {
                             <FormField control={form.control} name={`items.${index}.unitPrice`} render={({ field }) => (<Input type="number" {...field} dir="ltr" />)} />
                         </TableCell>
                         <TableCell className="font-mono">
-                            {itemTotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                            {itemTotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
                         </TableCell>
                         <TableCell>
                             <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length <= 1} >
@@ -256,15 +256,15 @@ export default function NewPurchaseInvoicePage() {
                 <div className="w-full max-w-xs space-y-2 font-mono">
                     <div className="flex justify-between">
                         <span>المجموع الفرعي:</span>
-                        <span>{subtotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{subtotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>ضريبة القيمة المضافة (15%):</span>
-                        <span>{vat.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>ضريبة القيمة المضافة (14%):</span>
+                        <span>{vat.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between font-bold text-lg border-t pt-2">
                         <span>الإجمالي:</span>
-                        <span>{total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                 </div>
             </div>

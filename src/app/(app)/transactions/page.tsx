@@ -1,3 +1,4 @@
+
 'use client';
 import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
@@ -89,9 +90,9 @@ export default function TransactionsPage() {
                   <TableCell className="text-left font-mono">
                     {(
                       transaction.totalAmount ?? transaction.amount
-                    ).toLocaleString('ar-SA', {
+                    ).toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                 </TableRow>

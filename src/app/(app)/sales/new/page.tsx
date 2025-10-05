@@ -1,3 +1,4 @@
+
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarIcon, PlusCircle, Trash2 } from 'lucide-react';
@@ -108,7 +109,7 @@ export default function NewSalesBillPage() {
 
 
   const subtotal = items.reduce((acc, item) => acc + (item.quantity || 0) * (item.unitPrice || 0), 0);
-  const vat = subtotal * 0.15;
+  const vat = subtotal * 0.14; // VAT in Egypt is 14%
   const total = subtotal + vat;
   
 
@@ -242,7 +243,7 @@ export default function NewSalesBillPage() {
                             <FormField control={form.control} name={`items.${index}.unitPrice`} render={({ field }) => (<Input type="number" {...field} dir="ltr" />)} />
                         </TableCell>
                         <TableCell className="font-mono">
-                            {itemTotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                            {itemTotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
                         </TableCell>
                         <TableCell>
                             <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length <= 1} >
@@ -264,15 +265,15 @@ export default function NewSalesBillPage() {
                 <div className="w-full max-w-xs space-y-2 font-mono">
                     <div className="flex justify-between">
                         <span>المجموع الفرعي:</span>
-                        <span>{subtotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{subtotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>ضريبة القيمة المضافة (15%):</span>
-                        <span>{vat.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>ضريبة القيمة المضافة (14%):</span>
+                        <span>{vat.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between font-bold text-lg border-t pt-2">
                         <span>الإجمالي:</span>
-                        <span>{total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                 </div>
             </div>

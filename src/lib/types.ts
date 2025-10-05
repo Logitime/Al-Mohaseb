@@ -142,7 +142,7 @@ export type BankAccount = {
   bankName: string;
   accountNumber: string;
   balance: number;
-  currency: 'SAR';
+  currency: 'EGP';
 };
 
 export type InventoryItem = {

@@ -1,3 +1,4 @@
+
 'use client';
 import { PageHeader } from '@/components/page-header';
 import {
@@ -53,9 +54,9 @@ export default function GeneralLedgerPage() {
                   رصيد افتتاحي
                 </TableCell>
                 <TableCell className="text-left font-mono">
-                  {openingBalance.toLocaleString('ar-SA', {
+                  {openingBalance.toLocaleString('ar-EG', {
                     style: 'currency',
-                    currency: 'SAR',
+                    currency: 'EGP',
                   })}
                 </TableCell>
               </TableRow>
@@ -69,24 +70,24 @@ export default function GeneralLedgerPage() {
                   </TableCell>
                   <TableCell className="text-left font-mono text-green-600">
                     {entry.debit > 0
-                      ? entry.debit.toLocaleString('ar-SA', {
+                      ? entry.debit.toLocaleString('ar-EG', {
                           style: 'currency',
-                          currency: 'SAR',
+                          currency: 'EGP',
                         })
                       : '-'}
                   </TableCell>
                   <TableCell className="text-left font-mono text-red-600">
                     {entry.credit > 0
-                      ? entry.credit.toLocaleString('ar-SA', {
+                      ? entry.credit.toLocaleString('ar-EG', {
                           style: 'currency',
-                          currency: 'SAR',
+                          currency: 'EGP',
                         })
                       : '-'}
                   </TableCell>
                   <TableCell className="text-left font-mono">
-                    {entry.balance.toLocaleString('ar-SA', {
+                    {entry.balance.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                 </TableRow>
@@ -98,9 +99,9 @@ export default function GeneralLedgerPage() {
                   الرصيد الختامي
                 </TableCell>
                 <TableCell className="text-left font-bold font-mono">
-                  {closingBalance.toLocaleString('ar-SA', {
+                  {closingBalance.toLocaleString('ar-EG', {
                     style: 'currency',
-                    currency: 'SAR',
+                    currency: 'EGP',
                   })}
                 </TableCell>
               </TableRow>

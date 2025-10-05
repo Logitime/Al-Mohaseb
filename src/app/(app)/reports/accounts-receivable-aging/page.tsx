@@ -1,3 +1,4 @@
+
 import { PageHeader } from '@/components/page-header';
 import {
   Card,
@@ -45,22 +46,22 @@ export default function AccountsReceivableAgingPage() {
               {mockARAging.customers.map((customer) => (
                 <TableRow key={customer.id}>
                   <TableCell className="font-medium">{customer.name}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.buckets['0'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.buckets['1-30'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.buckets['31-60'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.buckets['61-90'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{customer.buckets['90+'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.buckets['0'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.buckets['1-30'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.buckets['31-60'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.buckets['61-90'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{customer.buckets['90+'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
                 </TableRow>
               ))}
                <TableRow className="font-bold bg-muted/50">
                   <TableCell>الإجمالي</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['0'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['1-30'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['31-60'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['61-90'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
-                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['90+'].toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['0'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['1-30'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['31-60'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['61-90'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                  <TableCell className="text-left font-mono">{mockARAging.totals.buckets['90+'].toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
                 </TableRow>
             </TableBody>
           </Table>

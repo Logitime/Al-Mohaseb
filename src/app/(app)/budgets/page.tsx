@@ -57,7 +57,7 @@ export default function BudgetsPage() {
                 </div>
                  <div className="text-left">
                     <p className="text-sm text-muted-foreground">إجمالي الميزانية</p>
-                    <p className="font-bold text-lg font-mono">{budget.totalAmount.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR'})}</p>
+                    <p className="font-bold text-lg font-mono">{budget.totalAmount.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP'})}</p>
                  </div>
               </div>
               <Table>
@@ -78,10 +78,10 @@ export default function BudgetsPage() {
                           {item.accountName}
                         </TableCell>
                         <TableCell className='font-mono'>
-                          {item.budgetedAmount.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR'})}
+                          {item.budgetedAmount.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP'})}
                         </TableCell>
                         <TableCell className='font-mono'>
-                           {item.actualAmount.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR'})}
+                           {item.actualAmount.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP'})}
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">

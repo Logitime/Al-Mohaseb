@@ -25,7 +25,7 @@ const bankAccountSchema = z.object({
   bankName: z.string().min(1, 'اسم البنك مطلوب.'),
   accountNumber: z.string().min(1, 'رقم الحساب مطلوب.'),
   balance: z.coerce.number().min(0, 'الرصيد لا يمكن أن يكون سالب.'),
-  currency: z.literal('SAR', { required_error: 'العملة مطلوبة.' }),
+  currency: z.literal('EGP', { required_error: 'العملة مطلوبة.' }),
 });
 
 type BankAccountFormValues = z.infer<typeof bankAccountSchema>;
@@ -39,7 +39,7 @@ export default function NewBankAccountPage() {
       bankName: '',
       accountNumber: '',
       balance: 0,
-      currency: 'SAR',
+      currency: 'EGP',
     },
   });
 
@@ -77,7 +77,7 @@ export default function NewBankAccountPage() {
                 <FormItem>
                   <FormLabel>اسم البنك</FormLabel>
                   <FormControl>
-                    <Input placeholder="مثال: بنك الرياض" {...field} />
+                    <Input placeholder="مثال: بنك مصر" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -90,7 +90,7 @@ export default function NewBankAccountPage() {
                 <FormItem>
                   <FormLabel>رقم الحساب</FormLabel>
                   <FormControl>
-                    <Input placeholder="SAxxxxxxxxxxxxxxxxxxxx" dir="ltr" {...field} />
+                    <Input placeholder="EGxxxxxxxxxxxxxxxxxxxx" dir="ltr" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -122,7 +122,7 @@ export default function NewBankAccountPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="SAR">ريال سعودي (SAR)</SelectItem>
+                        <SelectItem value="EGP">جنيه مصري (EGP)</SelectItem>
                       </SelectContent>
                     </Select>
                   <FormMessage />

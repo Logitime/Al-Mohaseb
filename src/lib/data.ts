@@ -1,5 +1,4 @@
 
-
 import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem, Supplier, Budget } from './types';
 
 export const mockAccounts: Account[] = [
@@ -173,9 +172,9 @@ export const mockPurchaseInvoices: PurchaseInvoice[] = [
 ];
 
 export const mockBankAccounts: BankAccount[] = [
-    { id: 'BA-1', bankName: 'بنك الرياض', accountNumber: '... **** **** 1234', balance: 150000, currency: 'SAR' },
-    { id: 'BA-2', bankName: 'البنك الأهلي السعودي', accountNumber: '... **** **** 5678', balance: 275000, currency: 'SAR' },
-    { id: 'BA-3', bankName: 'مصرف الراجحي', accountNumber: '... **** **** 9012', balance: 85000, currency: 'SAR' },
+    { id: 'BA-1', bankName: 'بنك مصر', accountNumber: '... **** **** 1234', balance: 150000, currency: 'EGP' },
+    { id: 'BA-2', bankName: 'البنك الأهلي المصري', accountNumber: '... **** **** 5678', balance: 275000, currency: 'EGP' },
+    { id: 'BA-3', bankName: 'بنك القاهرة', accountNumber: '... **** **** 9012', balance: 85000, currency: 'EGP' },
 ];
 
 export const mockBudgets: Budget[] = [
@@ -191,7 +190,6 @@ export const mockBudgets: Budget[] = [
     }
 ];
 
-
 export const buildAccountTree = (accounts: Account[]): Account[] => {
   const accountMap: Map<string, Account & { children: Account[] }> = new Map(
     accounts.map(acc => [acc.id, { ...acc, children: [] }])
@@ -200,7 +198,10 @@ export const buildAccountTree = (accounts: Account[]): Account[] => {
 
   accountMap.forEach(account => {
     if (account.parentId && accountMap.has(account.parentId)) {
-      accountMap.get(account.parentId)!.children.push(account);
+      const parent = accountMap.get(account.parentId);
+      if (parent) {
+          parent.children.push(account);
+      }
     } else {
       tree.push(account);
     }

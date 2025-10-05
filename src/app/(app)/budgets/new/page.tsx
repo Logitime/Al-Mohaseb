@@ -191,7 +191,7 @@ export default function NewBudgetPage() {
                 <div className="w-full max-w-xs space-y-2 font-mono">
                     <div className="flex justify-between font-bold text-lg">
                         <span>إجمالي الميزانية:</span>
-                        <span>{totalBudget.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{totalBudget.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                 </div>
             </div>

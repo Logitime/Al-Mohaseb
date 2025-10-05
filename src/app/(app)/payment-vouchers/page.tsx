@@ -70,9 +70,9 @@ export default function PaymentVouchersPage() {
                   <TableCell>{voucher.description}</TableCell>
                   <TableCell>{voucher.paymentMethod}</TableCell>
                   <TableCell className="text-left font-mono">
-                    {voucher.amount.toLocaleString('ar-SA', {
+                    {voucher.amount.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                   <TableCell>

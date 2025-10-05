@@ -1,3 +1,4 @@
+
 import { PageHeader } from '@/components/page-header';
 import {
   Card,
@@ -28,14 +29,14 @@ export default function CashFlowPage() {
         <TableRow className="bg-muted/50">
           <TableCell colSpan={2} className="font-bold">{title}</TableCell>
           <TableCell className="text-left font-bold font-mono">
-            {total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+            {total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
           </TableCell>
         </TableRow>
         {activities.map((activity, index) => (
           <TableRow key={index}>
             <TableCell className="pl-8">{activity.description}</TableCell>
             <TableCell className="text-left font-mono">
-              {activity.amount.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+              {activity.amount.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
             </TableCell>
             <TableCell></TableCell>
           </TableRow>
@@ -72,7 +73,7 @@ export default function CashFlowPage() {
                 <TableCell className="font-bold">صافي التدفق النقدي</TableCell>
                 <TableCell></TableCell>
                 <TableCell className={cn('text-left font-bold font-mono', netCashFlow >= 0 ? 'text-green-600' : 'text-red-600')}>
-                  {netCashFlow.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                  {netCashFlow.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -80,11 +81,11 @@ export default function CashFlowPage() {
         </CardContent>
         <CardFooter className="flex justify-between font-bold p-6">
             <div>الرصيد النقدي في بداية الفترة</div>
-            <div className='font-mono'>{openingBalance.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</div>
+            <div className='font-mono'>{openingBalance.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</div>
         </CardFooter>
          <CardFooter className="flex justify-between font-bold p-6 pt-0">
             <div>الرصيد النقدي في نهاية الفترة</div>
-            <div className='font-mono'>{closingBalance.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</div>
+            <div className='font-mono'>{closingBalance.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</div>
         </CardFooter>
       </Card>
     </>

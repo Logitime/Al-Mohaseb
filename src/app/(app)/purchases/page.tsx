@@ -89,9 +89,9 @@ export default function PurchasesPage() {
                       </Badge>
                   </TableCell>
                   <TableCell className="text-left font-mono">
-                    {invoice.totalAmount.toLocaleString('ar-SA', {
+                    {invoice.totalAmount.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                   <TableCell>

@@ -67,9 +67,9 @@ export default function BanksPage() {
                   <TableCell className="font-mono" dir="ltr">{account.accountNumber}</TableCell>
                   <TableCell>{account.currency}</TableCell>
                   <TableCell className="text-left font-mono">
-                    {account.balance.toLocaleString('ar-SA', {
+                    {account.balance.toLocaleString('ar-EG', {
                       style: 'currency',
-                      currency: 'SAR',
+                      currency: 'EGP',
                     })}
                   </TableCell>
                   <TableCell>

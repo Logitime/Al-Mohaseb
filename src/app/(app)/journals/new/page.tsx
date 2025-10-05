@@ -1,3 +1,4 @@
+
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarIcon, PlusCircle, Trash2 } from 'lucide-react';
@@ -284,10 +285,10 @@ export default function NewJournalEntryPage() {
              <div className="flex justify-end items-center gap-6 pt-4 border-t">
                 <div className='font-mono text-lg'>
                   <span className='font-medium text-muted-foreground'>الإجمالي:</span>
-                  <span className={cn('font-bold mr-4', totalDebit !== totalCredit ? 'text-destructive' : 'text-green-600')}>{totalDebit.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                  <span className={cn('font-bold mr-4', totalDebit !== totalCredit ? 'text-destructive' : 'text-green-600')}>{totalDebit.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                 </div>
                  <div className='font-mono text-lg'>
-                  <span className={cn('font-bold', totalDebit !== totalCredit ? 'text-destructive' : 'text-green-600')}>{totalCredit.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                  <span className={cn('font-bold', totalDebit !== totalCredit ? 'text-destructive' : 'text-green-600')}>{totalCredit.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                 </div>
             </div>
 

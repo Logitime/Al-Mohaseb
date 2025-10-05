@@ -40,9 +40,9 @@ const AccountRow = ({ account, level }: { account: Account; level: number }) => 
         <TableCell className={isParent ? 'font-bold' : ''}>{account.name}</TableCell>
         <TableCell>{account.type}</TableCell>
         <TableCell className="font-mono text-right">
-          {account.balance.toLocaleString('ar-SA', {
+          {account.balance.toLocaleString('ar-EG', {
             style: 'currency',
-            currency: 'SAR',
+            currency: 'EGP',
           })}
         </TableCell>
         <TableCell>
