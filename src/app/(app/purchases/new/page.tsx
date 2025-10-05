@@ -46,14 +46,14 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { mockInventoryItems } from '@/lib/data';
+import { mockInventoryItems, mockSuppliers } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 const purchaseInvoiceSchema = z.object({
-  vendorName: z.string().min(1, 'اسم المورد مطلوب.'),
+  supplierId: z.string().min(1, 'اسم المورد مطلوب.'),
   date: z.date({ required_error: 'تاريخ الفاتورة مطلوب.' }),
   items: z
     .array(
@@ -75,7 +75,7 @@ export default function NewPurchaseInvoicePage() {
     resolver: zodResolver(purchaseInvoiceSchema),
     defaultValues: {
       date: new Date(),
-      vendorName: '',
+      supplierId: '',
       items: [{ itemId: '', quantity: 1, unitPrice: 0 }],
     },
   });
@@ -96,7 +96,7 @@ export default function NewPurchaseInvoicePage() {
   
   const items = form.watch('items');
   const subtotal = items.reduce((acc, item) => acc + (item.quantity || 0) * (item.unitPrice || 0), 0);
-  const vat = subtotal * 0.15;
+  const vat = subtotal * 0.14; // VAT in Egypt
   const total = subtotal + vat;
   
   useEffect(() => {
@@ -125,11 +125,24 @@ export default function NewPurchaseInvoicePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
-                name="vendorName"
+                name="supplierId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>اسم المورد</FormLabel>
-                    <Input {...field} placeholder="مثال: مورد الإلكترونيات الحديثة" />
+                    <FormLabel>المورد</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value} dir="rtl">
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="اختر مورد" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {mockSuppliers.map((supplier) => (
+                            <SelectItem key={supplier.id} value={supplier.id}>
+                              {supplier.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -221,7 +234,7 @@ export default function NewPurchaseInvoicePage() {
                             <FormField control={form.control} name={`items.${index}.unitPrice`} render={({ field }) => (<Input type="number" {...field} dir="ltr" />)} />
                         </TableCell>
                         <TableCell className="font-mono">
-                            {itemTotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}
+                            {itemTotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
                         </TableCell>
                         <TableCell>
                             <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length <= 1} >
@@ -243,15 +256,15 @@ export default function NewPurchaseInvoicePage() {
                 <div className="w-full max-w-xs space-y-2 font-mono">
                     <div className="flex justify-between">
                         <span>المجموع الفرعي:</span>
-                        <span>{subtotal.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{subtotal.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between">
-                        <span>ضريبة القيمة المضافة (15%):</span>
-                        <span>{vat.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>ضريبة القيمة المضافة (14%):</span>
+                        <span>{vat.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                     <div className="flex justify-between font-bold text-lg border-t pt-2">
                         <span>الإجمالي:</span>
-                        <span>{total.toLocaleString('ar-SA', { style: 'currency', currency: 'SAR' })}</span>
+                        <span>{total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</span>
                     </div>
                 </div>
             </div>
