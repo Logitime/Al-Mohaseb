@@ -1,4 +1,5 @@
 
+
 export type Account = {
   id: string;
   code: string;
@@ -152,4 +153,19 @@ export type InventoryItem = {
   quantity: number;
   costPrice: number;
   sellingPrice: number;
+};
+
+export type Budget = {
+  id: string;
+  name: string;
+  period: string;
+  totalAmount: number;
+  items: BudgetItem[];
+};
+
+export type BudgetItem = {
+  accountId: string;
+  accountName: string;
+  budgetedAmount: number;
+  actualAmount: number;
 };

@@ -1,5 +1,6 @@
 
-import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem, Supplier } from './types';
+
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem, Supplier, Budget } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
@@ -175,6 +176,19 @@ export const mockBankAccounts: BankAccount[] = [
     { id: 'BA-1', bankName: 'بنك الرياض', accountNumber: '... **** **** 1234', balance: 150000, currency: 'SAR' },
     { id: 'BA-2', bankName: 'البنك الأهلي السعودي', accountNumber: '... **** **** 5678', balance: 275000, currency: 'SAR' },
     { id: 'BA-3', bankName: 'مصرف الراجحي', accountNumber: '... **** **** 9012', balance: 85000, currency: 'SAR' },
+];
+
+export const mockBudgets: Budget[] = [
+    {
+        id: 'BUD-2024-EXP',
+        name: 'ميزانية المصروفات التشغيلية',
+        period: 'الربع الثاني 2024',
+        totalAmount: 100000,
+        items: [
+            { accountId: '51', accountName: 'مصروفات الرواتب', budgetedAmount: 70000, actualAmount: 75000 },
+            { accountId: '52', accountName: 'مصروفات إيجار', budgetedAmount: 30000, actualAmount: 30000 },
+        ]
+    }
 ];
 
 
