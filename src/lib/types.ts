@@ -13,6 +13,7 @@ export type JournalEntry = {
   date: string;
   description: string;
   totalAmount: number;
+  status: 'draft' | 'approved' | 'rejected';
   details: JournalEntryDetail[];
 };
 

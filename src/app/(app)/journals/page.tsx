@@ -25,8 +25,22 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { mockJournalEntries } from '@/lib/data';
+import { cn } from '@/lib/utils';
 import { PlusCircle } from 'lucide-react';
 import Link from 'next/link';
+
+const statusVariantMap = {
+  draft: 'secondary',
+  approved: 'default',
+  rejected: 'destructive',
+} as const;
+
+const statusTextMap = {
+  draft: 'مسودة',
+  approved: 'معتمد',
+  rejected: 'مرفوض',
+};
+
 
 export default function JournalsPage() {
   return (
@@ -56,12 +70,17 @@ export default function JournalsPage() {
               <AccordionItem key={entry.id} value={entry.id}>
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-4 text-sm w-full">
-                    <div className="font-medium flex-1 text-right">
+                    <div className="font-medium flex-[0.5_0.5_0%] text-right">
                       <Badge variant="outline">{entry.id}</Badge>
                     </div>
                     <div className="flex-1 text-right">{entry.date}</div>
                     <div className="hidden text-muted-foreground md:block flex-[3_3_0%] text-right">
                       {entry.description}
+                    </div>
+                     <div className="flex-1 text-center">
+                       <Badge variant={statusVariantMap[entry.status]}>
+                        {statusTextMap[entry.status]}
+                      </Badge>
                     </div>
                     <div className="font-mono flex-1 text-left">
                       {entry.totalAmount.toLocaleString('ar-SA', {

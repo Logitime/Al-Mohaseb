@@ -97,10 +97,10 @@ export default function NewJournalEntryPage() {
   });
 
   const onSubmit = (data: JournalEntryFormValues) => {
-    console.log(data);
+    console.log({ ...data, status: 'draft' }); // New journals are saved as draft
     toast({
-      title: 'تم إنشاء القيد بنجاح!',
-      description: `تم حفظ قيد اليومية بتاريخ ${format(data.date, 'yyyy/MM/dd')}.`,
+      title: 'تم حفظ القيد كمسودة!',
+      description: `تم حفظ القيد للمراجعة والموافقة.`,
     });
     router.push('/journals');
   };
@@ -293,7 +293,7 @@ export default function NewJournalEntryPage() {
 
           </CardContent>
           <CardFooter className="flex justify-start gap-2">
-            <Button type="submit">حفظ القيد</Button>
+            <Button type="submit">حفظ كمسودة</Button>
             <Button variant="ghost" onClick={() => router.back()}>
               إلغاء
             </Button>

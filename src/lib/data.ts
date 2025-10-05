@@ -26,6 +26,7 @@ export const mockJournalEntries: JournalEntry[] = [
     date: '2024-05-01',
     description: 'دفع رواتب الموظفين لشهر أبريل',
     totalAmount: 50000,
+    status: 'approved',
     details: [
       { accountName: 'مصروفات الرواتب', debit: 50000, credit: 0 },
       { accountName: 'النقدية', debit: 0, credit: 50000 },
@@ -36,6 +37,7 @@ export const mockJournalEntries: JournalEntry[] = [
     date: '2024-05-05',
     description: 'تحصيل مبلغ من عميل',
     totalAmount: 10000,
+    status: 'approved',
     details: [
       { accountName: 'النقدية', debit: 10000, credit: 0 },
       { accountName: 'الذمم المدينة', debit: 0, credit: 10000 },
@@ -46,6 +48,7 @@ export const mockJournalEntries: JournalEntry[] = [
     date: '2024-05-10',
     description: 'شراء أثاث مكتبي',
     totalAmount: 5000,
+    status: 'approved',
     details: [
         { accountName: 'الأصول الثابتة', debit: 5000, credit: 0 },
         { accountName: 'الذمم الدائنة', debit: 0, credit: 5000 },
@@ -56,6 +59,7 @@ export const mockJournalEntries: JournalEntry[] = [
     date: '2024-05-15',
     description: 'فاتورة مبيعات لشركة الأمل',
     totalAmount: 25000,
+    status: 'draft',
     details: [
         { accountName: 'الذمم المدينة', debit: 25000, credit: 0 },
         { accountName: 'إيرادات المبيعات', debit: 0, credit: 25000 },
