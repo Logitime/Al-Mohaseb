@@ -46,9 +46,9 @@ export const mockJournalEntries: JournalEntry[] = [
   {
     id: 'Q-003',
     date: '2024-05-10',
-    description: 'شراء أثاث مكتبي',
+    description: 'شراء أثاث مكتبي بمبلغ مبالغ فيه',
     totalAmount: 5000,
-    status: 'approved',
+    status: 'rejected',
     details: [
         { accountName: 'الأصول الثابتة', debit: 5000, credit: 0 },
         { accountName: 'الذمم الدائنة', debit: 0, credit: 5000 },

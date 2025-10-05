@@ -24,9 +24,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useToast } from '@/hooks/use-toast';
 import { mockJournalEntries } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { PlusCircle } from 'lucide-react';
+import { CheckCircle, PlusCircle, XCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const statusVariantMap = {
@@ -41,8 +42,28 @@ const statusTextMap = {
   rejected: 'مرفوض',
 };
 
-
 export default function JournalsPage() {
+  const { toast } = useToast();
+
+  const handleApprove = (id: string) => {
+    // In a real app, you would update the status in your database
+    console.log(`Approving journal entry ${id}`);
+    toast({
+      title: 'تمت الموافقة على القيد',
+      description: `تم اعتماد القيد رقم ${id}.`,
+    });
+  };
+
+  const handleReject = (id: string) => {
+    // In a real app, you would update the status in your database
+    console.log(`Rejecting journal entry ${id}`);
+    toast({
+      variant: 'destructive',
+      title: 'تم رفض القيد',
+      description: `تم رفض القيد رقم ${id}.`,
+    });
+  };
+
   return (
     <>
       <PageHeader
@@ -77,8 +98,8 @@ export default function JournalsPage() {
                     <div className="hidden text-muted-foreground md:block flex-[3_3_0%] text-right">
                       {entry.description}
                     </div>
-                     <div className="flex-1 text-center">
-                       <Badge variant={statusVariantMap[entry.status]}>
+                    <div className="flex-1 text-center">
+                      <Badge variant={statusVariantMap[entry.status]}>
                         {statusTextMap[entry.status]}
                       </Badge>
                     </div>
@@ -92,7 +113,21 @@ export default function JournalsPage() {
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="p-4 bg-muted/50 rounded-md border">
-                    <h4 className="font-semibold mb-2">تفاصيل القيد:</h4>
+                    <div className="flex justify-between items-center mb-4">
+                       <h4 className="font-semibold">تفاصيل القيد:</h4>
+                       {entry.status === 'draft' && (
+                        <div className="flex gap-2">
+                          <Button size="sm" onClick={() => handleApprove(entry.id)}>
+                            <CheckCircle className="ml-2 h-4 w-4" />
+                            موافقة
+                          </Button>
+                           <Button size="sm" variant="destructive" onClick={() => handleReject(entry.id)}>
+                             <XCircle className="ml-2 h-4 w-4" />
+                             رفض
+                          </Button>
+                        </div>
+                      )}
+                    </div>
                     <Table>
                       <TableHeader>
                         <TableRow>
