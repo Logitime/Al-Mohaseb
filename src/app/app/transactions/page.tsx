@@ -27,7 +27,7 @@ const allTransactions = [
     ...p,
     description: p.description,
     totalAmount: p.amount,
-    type: 'سנד صرف',
+    type: 'سند صرف',
   })),
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
@@ -39,7 +39,7 @@ export default function TransactionsPage() {
       router.push(`/journals?id=${transaction.id}`);
     }
     // In the future, you can add navigation for other transaction types
-    // else if (transaction.type === 'سנד صرف') {
+    // else if (transaction.type === 'سند صرف') {
     //   router.push(`/payment-vouchers?id=${transaction.id}`);
     // }
   };
