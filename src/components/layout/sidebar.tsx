@@ -10,6 +10,7 @@ import {
   Settings,
   LifeBuoy,
   History,
+  FileOutput,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -23,6 +24,7 @@ const mainNavItems = [
   { href: '/', icon: Home, label: 'الرئيسية' },
   { href: '/accounts', icon: GitMerge, label: 'شجرة الحسابات' },
   { href: '/journals', icon: BookText, label: 'قيود اليومية' },
+  { href: '/payment-vouchers', icon: FileOutput, label: 'سندات الصرف' },
   { href: '/cost-centers', icon: Building2, label: 'مراكز التكلفة' },
   { href: '/reports', icon: BarChart3, label: 'التقارير' },
   { href: '/clients', icon: Users, label: 'العملاء' },

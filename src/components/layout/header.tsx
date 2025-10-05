@@ -35,6 +35,7 @@ const generateBreadcrumbs = (pathname: string) => {
     const labelMap: { [key: string]: string } = {
         'accounts': 'شجرة الحسابات',
         'journals': 'قيود اليومية',
+        'payment-vouchers': 'سندات الصرف',
         'cost-centers': 'مراكز التكلفة',
         'reports': 'التقارير',
         'clients': 'العملاء',

@@ -1,4 +1,4 @@
-import { Account, AuditLog, Client, CostCenter, JournalEntry } from './types';
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
@@ -84,6 +84,14 @@ export const mockAuditLogs: AuditLog[] = [
   { id: 'A-4', date: '2024-05-21 14:15', user: 'أحمد المصري', action: 'إنشاء', details: 'أنشأ قيد اليومية "Q-004"' },
   { id: 'A-5', date: '2024-05-22 16:45', user: 'فاطمة علي', action: 'عرض', details: 'عرض تقرير "الميزانية العمومية"' },
 ];
+
+export const mockPaymentVouchers: PaymentVoucher[] = [
+    { id: 'PV-001', date: '2024-05-01', payee: 'شركة الكهرباء', amount: 1500, description: 'فاتورة كهرباء شهر أبريل', paymentMethod: 'تحويل بنكي' },
+    { id: 'PV-002', date: '2024-05-03', payee: 'مورد مواد مكتبية', amount: 450, description: 'شراء أقلام وأوراق', paymentMethod: 'نقداً' },
+    { id: 'PV-003', date: '2024-05-07', payee: 'إيجار المكتب', amount: 5000, description: 'دفعة إيجار شهر مايو', paymentMethod: 'شيك' },
+    { id: 'PV-004', date: '2024-05-12', payee: 'خدمات الإنترنت', amount: 300, description: 'فاتورة الإنترنت', paymentMethod: 'تحويل بنكي' },
+];
+
 
 export const buildAccountTree = (accounts: Account[]): Account[] => {
   const accountMap = new Map(accounts.map(acc => [acc.id, { ...acc, children: [] }]));

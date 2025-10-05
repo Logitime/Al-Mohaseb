@@ -42,3 +42,12 @@ export type AuditLog = {
   action: string;
   details: string;
 };
+
+export type PaymentVoucher = {
+  id: string;
+  date: string;
+  payee: string;
+  amount: number;
+  description: string;
+  paymentMethod: 'نقداً' | 'شيك' | 'تحويل بنكي';
+};
