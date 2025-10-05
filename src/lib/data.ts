@@ -1,4 +1,5 @@
-import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem } from './types';
+
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem, Supplier } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
@@ -88,6 +89,13 @@ export const mockClients: Client[] = [
     { id: 'C-2', name: 'مؤسسة النجاح للمقاولات', email: 'najah@example.com', createdAt: '2023-02-20' },
     { id: 'C-3', name: 'مجموعة المستقبل القابضة', email: 'future@example.com', createdAt: '2023-03-10' },
     { id: 'C-4', name: 'شركاء الإبداع للاستشارات', email: 'creative@example.com', createdAt: '2023-04-05' },
+];
+
+export const mockSuppliers: Supplier[] = [
+    { id: 'S-1', name: 'مورد الإلكترونيات الحديثة', email: 'electronics@supplier.com', joinedAt: '2022-11-20' },
+    { id: 'S-2', name: 'شركة الأثاث المكتبي الفاخر', email: 'furniture@supplier.com', joinedAt: '2023-01-05' },
+    { id: 'S-3', name: 'مورد مواد البناء المتكامل', email: 'building@supplier.com', joinedAt: '2022-09-15' },
+    { id: 'S-4', name: 'وكالة الإعلانات الذكية', email: 'ads@supplier.com', joinedAt: '2023-05-01' },
 ];
 
 export const mockAuditLogs: AuditLog[] = [

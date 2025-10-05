@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -21,6 +22,7 @@ import {
   Landmark,
   Receipt,
   Package,
+  Truck,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -47,6 +49,7 @@ const mainNavItems = [
   { href: '/reconciliation', icon: RefreshCcw, label: 'التسويات' },
   { href: '/reports', icon: BarChart3, label: 'التقارير' },
   { href: '/clients', icon: Users, label: 'العملاء' },
+  { href: '/suppliers', icon: Truck, label: 'الموردين' },
   { href: '/users', icon: Users2, label: 'إدارة المستخدمين' },
   { href: '/audit-log', icon: History, label: 'سجل التدقيق' },
 ];

@@ -1,3 +1,4 @@
+
 export type Account = {
   id: string;
   code: string;
@@ -34,6 +35,13 @@ export type Client = {
   name: string;
   email: string;
   createdAt: string;
+};
+
+export type Supplier = {
+  id: string;
+  name: string;
+  email: string;
+  joinedAt: string;
 };
 
 export type AuditLog = {
