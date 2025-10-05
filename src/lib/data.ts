@@ -193,12 +193,14 @@ export const mockBudgets: Budget[] = [
 
 
 export const buildAccountTree = (accounts: Account[]): Account[] => {
-  const accountMap = new Map(accounts.map(acc => [acc.id, { ...acc, children: [] }]));
-  const tree: Account[] = [];
+  const accountMap: Map<string, Account & { children: Account[] }> = new Map(
+    accounts.map(acc => [acc.id, { ...acc, children: [] }])
+  );
+  const tree: (Account & { children: Account[] })[] = [];
 
   accountMap.forEach(account => {
     if (account.parentId && accountMap.has(account.parentId)) {
-      accountMap.get(account.parentId)!.children!.push(account);
+      accountMap.get(account.parentId)!.children.push(account);
     } else {
       tree.push(account);
     }
