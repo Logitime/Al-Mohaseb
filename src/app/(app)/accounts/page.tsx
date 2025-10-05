@@ -1,3 +1,4 @@
+
 'use client';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,7 @@ const AccountRow = ({ account, level }: { account: Account; level: number }) => 
         </TableCell>
         <TableCell className={isParent ? 'font-bold' : ''}>{account.name}</TableCell>
         <TableCell>{account.type}</TableCell>
-        <TableCell className="font-mono">
+        <TableCell className="font-mono text-left">
           {account.balance.toLocaleString('ar-SA', {
             style: 'currency',
             currency: 'SAR',
@@ -51,7 +52,7 @@ const AccountRow = ({ account, level }: { account: Account; level: number }) => 
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuContent align="end">
               <DropdownMenuItem>تعديل</DropdownMenuItem>
               <DropdownMenuItem>عرض الحركات</DropdownMenuItem>
               <DropdownMenuItem className="text-destructive">
@@ -98,8 +99,8 @@ export default function AccountsPage() {
                 <TableHead>الرمز</TableHead>
                 <TableHead>اسم الحساب</TableHead>
                 <TableHead>النوع</TableHead>
-                <TableHead>الرصيد</TableHead>
-                <TableHead>إجراءات</TableHead>
+                <TableHead className="text-left">الرصيد</TableHead>
+                <TableHead className="text-right">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
