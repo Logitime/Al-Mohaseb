@@ -39,7 +39,8 @@ const generateBreadcrumbs = (pathname: string) => {
         'cost-centers': 'مراكز التكلفة',
         'reports': 'التقارير',
         'clients': 'العملاء',
-        'audit-log': 'سجل التدقيق'
+        'audit-log': 'سجل التدقيق',
+        'transactions': 'الحركات'
     };
     const label = labelMap[part] || part.charAt(0).toUpperCase() + part.slice(1);
     return { href, label };
