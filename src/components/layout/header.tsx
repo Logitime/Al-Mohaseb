@@ -40,7 +40,11 @@ const generateBreadcrumbs = (pathname: string) => {
         'reports': 'التقارير',
         'clients': 'العملاء',
         'audit-log': 'سجل التدقيق',
-        'transactions': 'الحركات'
+        'transactions': 'الحركات',
+        'budgets': 'إدارة الميزانية',
+        'taxes': 'إعدادات الضرائب',
+        'discounts': 'الخصومات والإضافات',
+        'reconciliation': 'التسويات',
     };
     const label = labelMap[part] || part.charAt(0).toUpperCase() + part.slice(1);
     return { href, label };

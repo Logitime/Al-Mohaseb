@@ -12,6 +12,10 @@ import {
   History,
   FileOutput,
   ArrowRightLeft,
+  Target,
+  Percent,
+  BadgePercent,
+  RefreshCcw,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -28,6 +32,10 @@ const mainNavItems = [
   { href: '/payment-vouchers', icon: FileOutput, label: 'سندات الصرف' },
   { href: '/transactions', icon: ArrowRightLeft, label: 'الحركات' },
   { href: '/cost-centers', icon: Building2, label: 'مراكز التكلفة' },
+  { href: '/budgets', icon: Target, label: 'إدارة الميزانية' },
+  { href: '/taxes', icon: Percent, label: 'إعدادات الضرائب' },
+  { href: '/discounts', icon: BadgePercent, label: 'الخصومات والإضافات' },
+  { href: '/reconciliation', icon: RefreshCcw, label: 'التسويات' },
   { href: '/reports', icon: BarChart3, label: 'التقارير' },
   { href: '/clients', icon: Users, label: 'العملاء' },
   { href: '/audit-log', icon: History, label: 'سجل التدقيق' },
