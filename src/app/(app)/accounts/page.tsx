@@ -26,6 +26,7 @@ import {
 import { buildAccountTree, mockAccounts } from '@/lib/data';
 import type { Account } from '@/lib/types';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 import React from 'react';
 
 const AccountRow = ({ account, level }: { account: Account; level: number }) => {
@@ -79,9 +80,11 @@ export default function AccountsPage() {
         title="شجرة الحسابات"
         description="إدارة وتنظيم حساباتك المالية."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة حساب جديد
+          <Button asChild>
+            <Link href="/accounts/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة حساب جديد
+            </Link>
           </Button>
         }
       />

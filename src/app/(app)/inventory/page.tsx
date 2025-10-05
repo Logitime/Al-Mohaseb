@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/table';
 import { mockInventoryItems } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function InventoryPage() {
   return (
@@ -33,9 +34,11 @@ export default function InventoryPage() {
         title="إدارة المخزون"
         description="تتبع وإدارة جميع المنتجات في المخزون."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة منتج جديد
+          <Button asChild>
+            <Link href="/inventory/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة منتج جديد
+            </Link>
           </Button>
         }
       />

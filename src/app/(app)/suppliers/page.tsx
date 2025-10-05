@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/table';
 import { mockSuppliers } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function SuppliersPage() {
   return (
@@ -33,9 +34,11 @@ export default function SuppliersPage() {
         title="الموردين"
         description="إدارة معلومات الموردين الخاصين بك."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة مورد جديد
+          <Button asChild>
+            <Link href="/suppliers/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة مورد جديد
+            </Link>
           </Button>
         }
       />

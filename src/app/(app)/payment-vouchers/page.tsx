@@ -1,3 +1,4 @@
+
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/table';
 import { mockPaymentVouchers } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function PaymentVouchersPage() {
   return (
@@ -31,9 +33,11 @@ export default function PaymentVouchersPage() {
         title="سندات الصرف"
         description="إدارة وتتبع المدفوعات الصادرة."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة سند صرف
+          <Button asChild>
+            <Link href="/payment-vouchers/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة سند صرف
+            </Link>
           </Button>
         }
       />

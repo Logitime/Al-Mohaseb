@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/table';
 import { mockBankAccounts } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function BanksPage() {
   return (
@@ -33,9 +34,11 @@ export default function BanksPage() {
         title="الحسابات البنكية"
         description="إدارة وتتبع الحسابات البنكية الخاصة بالشركة."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة حساب بنكي
+          <Button asChild>
+            <Link href="/banks/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة حساب بنكي
+            </Link>
           </Button>
         }
       />

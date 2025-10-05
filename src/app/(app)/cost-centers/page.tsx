@@ -1,3 +1,4 @@
+
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/table';
 import { mockCostCenters } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function CostCentersPage() {
   return (
@@ -31,9 +33,11 @@ export default function CostCentersPage() {
         title="مراكز التكلفة"
         description="تخصيص الحركات لمشاريع أو أقسام محددة."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة مركز تكلفة
+          <Button asChild>
+            <Link href="/cost-centers/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة مركز تكلفة
+            </Link>
           </Button>
         }
       />

@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/table';
 import { mockClients } from '@/lib/data';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ClientsPage() {
   return (
@@ -33,9 +34,11 @@ export default function ClientsPage() {
         title="العملاء"
         description="إدارة معلومات العملاء الخاصين بك."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إضافة عميل جديد
+          <Button asChild>
+            <Link href="/clients/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إضافة عميل جديد
+            </Link>
           </Button>
         }
       />
