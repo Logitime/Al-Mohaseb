@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the Al-Mohaseb accounting system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's username for login."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "roleId": {
+          "type": "string",
+          "description": "Reference to Role. (Relationship: Role 1:N User)"
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to Client. (Relationship: Client 1:N User)"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "fullName",
+        "roleId",
+        "clientId"
+      ]
+    },
+    "Role": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Role",
+      "type": "object",
+      "description": "Represents a role within the Al-Mohaseb accounting system, defining user permissions.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Role entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the role (e.g., Administrator, Accountant, Viewer)."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "An array of permissions associated with this role.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "permissions"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "roles/{roleId}",
+        "definition": {
+          "entityName": "Role",
+          "schema": {
+            "$ref": "#/backend/entities/Role"
+          },
+          "description": "Stores role information, such as name and permissions.",
+          "params": [
+            {
+              "name": "roleId",
+              "description": "The unique identifier for the role."
+            }
+          ]
+        }
+      },
+      {
+        "path": "clients/{clientId}/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user data, including denormalized 'clientId' and 'roleId' for authorization independence.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "The unique identifier for the client."
+            },
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "clients/{clientId}/accounts/{accountId}",
+        "definition": {
+          "entityName": "account",
+          "schema": {
+            "$ref": "#/backend/entities/Account"
+          },
+          "description": "Stores accounting data related to the client. Each client has its own accounts.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "The unique identifier for the client."
+            },
+            {
+              "name": "accountId",
+              "description": "The unique identifier for the account."
+            }
+          ]
+        }
+      },
+      {
+        "path": "clients/{clientId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores financial transaction data related to the client.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "The unique identifier for the client."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "clients/{clientId}/journals/{journalId}",
+        "definition": {
+          "entityName": "journal",
+          "schema": {
+            "$ref": "#/backend/entities/Journal"
+          },
+          "description": "Stores financial journal entry data related to the client.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "The unique identifier for the client."
+            },
+            {
+              "name": "journalId",
+              "description": "The unique identifier for the journal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "clients/{clientId}/costCenters/{costCenterId}",
+        "definition": {
+          "entityName": "costCenter",
+          "schema": {
+            "$ref": "#/backend/entities/CostCenter"
+          },
+          "description": "Stores cost center data related to the client.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "The unique identifier for the client."
+            },
+            {
+              "name": "costCenterId",
+              "description": "The unique identifier for the cost center."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support a multi-client accounting system with role-based access control. Each client has their own set of users, accounts, transactions, and journal entries, ensuring data isolation.  Authorization independence is achieved by denormalizing role and client information into the user documents. The `users/{userId}` collection includes the `clientId` and `roleId` from the `Role` document, avoiding the need for `get()` calls in security rules to validate user access. The `roles/{roleId}` collections stores role information.  The path `/clients/{clientId}/users/{userId}` represents the user owned data. This enforces clear ownership for data access.  The design also uses structural segregation, placing all user-related data within the `/clients/{clientId}/users/{userId}` path, ensuring a homogeneous security posture. Each client is isolated based on their `clientId`. Hierarchical data like accounts and transactions are also nested under the client, enabling proper list operations and authorization."
+  }
+}

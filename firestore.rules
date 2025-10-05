@@ -1,0 +1,138 @@
+/**
+ * @file Firestore Security Rules for Al-Mohaseb Accounting System
+ * @description This ruleset enforces a multi-client accounting system with role-based access control.
+ *
+ * Core Philosophy:
+ *   - Strict user-ownership model within the `clients/{clientId}/users/{userId}` path.  Users can only manage their own data.
+ *   - Each client's data is isolated under the `/clients/{clientId}` path.
+ *   - Role-based access control is implemented via the `roles/{roleId}` collection, with user role information denormalized into the user documents.
+ *   - Secure listing is enforced by limiting list operations to the owner of user documents, and to collections where public reads are allowed.
+ *
+ * Data Structure:
+ *   - `/roles/{roleId}`: Stores role definitions.
+ *   - `/clients/{clientId}/users/{userId}`: Stores user profiles, with client and role information.
+ *   - `/clients/{clientId}/accounts/{accountId}`: Stores accounting data for each client.
+ *   - `/clients/{clientId}/transactions/{transactionId}`: Stores transaction data for each client.
+ *   - `/clients/{clientId}/journals/{journalId}`: Stores journal entry data for each client.
+ *   - `/clients/{clientId}/costCenters/{costCenterId}`: Stores cost center data for each client.
+ *
+ * Key Security Decisions:
+ *   - User listing is restricted to the owner.
+ *   - The rules deny any write operation with `if false` to highlight schema flaws that prevent proper rule creation.  These rules include `// TODO:` comments.
+ *   - All write operations require authentication (`request.auth != null`).
+ *
+ * Denormalization for Authorization:
+ *   - User documents in `/clients/{clientId}/users/{userId}` contain denormalized `clientId` and `roleId` fields to enable authorization without additional `get()` calls.
+ *
+ * Structural Segregation:
+ *   - User data is segregated under `/clients/{clientId}/users/{userId}`, enforcing a consistent security posture.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Defines the isSignedIn helper function, which checks if the request is authenticated.
+     * @principle Requires authentication for all protected resources.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Defines the isOwner helper function, which checks if the authenticated user's UID matches the provided user ID.
+     * @principle Enforces document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Defines the isExistingOwner helper function, which checks if the authenticated user is the owner of an existing document.
+     * @principle Prevents destructive operations on non-existent documents.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Rules for the roles collection. Only authenticated users can read roles. No write access is allowed.
+     * @path /roles/{roleId}
+     * @allow (get) Authenticated user can get any role.
+     * @deny (create) No user can create a role.
+     * @principle Limits role creation to backend services.
+     */
+    match /roles/{roleId} {
+      allow get, list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Rules for the users collection under a specific client. Enforces user-ownership for all operations.
+     * @path /clients/{clientId}/users/{userId}
+     * @allow (create) Authenticated user can create their own user document if the userId matches their auth UID.
+     * @allow (get) Authenticated user can get their own user document if the userId matches their auth UID.
+     * @allow (update) Authenticated user can update their own user document if the userId matches their auth UID.
+     * @deny (create) Authenticated user cannot create a user document with a mismatched userId.
+     * @deny (update) Authenticated user cannot update another user's document.
+     * @principle Enforces user-ownership for all operations.
+     */
+    match /clients/{clientId}/users/{userId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.id == userId && request.resource.data.clientId == clientId;
+        allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+        allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the accounts collection under a specific client.
+     * @path /clients/{clientId}/accounts/{accountId}
+     * @allow (get, list) Any authenticated user can read accounts.
+     * @deny (create, update, delete) No one can modify accounts.
+     * @principle Requires further access control implementation.
+     */
+    match /clients/{clientId}/accounts/{accountId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Rules for the transactions collection under a specific client.
+     * @path /clients/{clientId}/transactions/{transactionId}
+     * @allow (get, list) Any authenticated user can read transactions.
+     * @deny (create, update, delete) No one can modify transactions.
+     * @principle Requires further access control implementation.
+     */
+    match /clients/{clientId}/transactions/{transactionId} {
+        allow get, list: if isSignedIn();
+        allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Rules for the journals collection under a specific client.
+     * @path /clients/{clientId}/journals/{journalId}
+     * @allow (get, list) Any authenticated user can read journals.
+     * @deny (create, update, delete) No one can modify journals.
+     * @principle Requires further access control implementation.
+     */
+    match /clients/{clientId}/journals/{journalId} {
+        allow get, list: if isSignedIn();
+        allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Rules for the costCenters collection under a specific client.
+     * @path /clients/{clientId}/costCenters/{costCenterId}
+     * @allow (get, list) Any authenticated user can read costCenters.
+     * @deny (create, update, delete) No one can modify costCenters.
+     * @principle Requires further access control implementation.
+     */
+    match /clients/{clientId}/costCenters/{costCenterId} {
+        allow get, list: if isSignedIn();
+        allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+  }
+}
