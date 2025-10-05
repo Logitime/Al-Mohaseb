@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -14,6 +15,10 @@ import {
   Receipt,
   Banknote,
   ShoppingCart,
+  GitMerge,
+  BookText,
+  BarChart3,
+  ArrowRightLeft,
 } from 'lucide-react';
 import {
   ChartContainer,
@@ -25,6 +30,7 @@ import { PageHeader } from '@/components/page-header';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 const chartData = [
   { month: 'يناير', revenue: 18600, expenses: 8000 },
@@ -45,6 +51,34 @@ const chartConfig = {
     color: 'hsl(var(--chart-2))',
   },
 };
+
+const accountantLinks = [
+  {
+    title: 'شجرة الحسابات',
+    description: 'عرض وتعديل دليل الحسابات.',
+    icon: GitMerge,
+    href: '/accounts',
+  },
+  {
+    title: 'قيود اليومية',
+    description: 'تسجيل ومراجعة الحركات المالية.',
+    icon: BookText,
+    href: '/journals',
+  },
+  {
+    title: 'التقارير المالية',
+    description: 'تحليل الأداء المالي للشركة.',
+    icon: BarChart3,
+    href: '/reports',
+  },
+  {
+    title: 'كافة الحركات',
+    description: 'استعراض جميع التعاملات المالية.',
+    icon: ArrowRightLeft,
+    href: '/transactions',
+  },
+];
+
 
 export default function DashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -163,6 +197,28 @@ export default function DashboardPage() {
             </ChartContainer>
           </CardContent>
         </Card>
+      </div>
+       <div className="grid gap-4 md:gap-8">
+        <div>
+          <h2 className="text-2xl font-headline font-bold mb-4">وصول سريع</h2>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {accountantLinks.map((link) => (
+              <Link href={link.href} key={link.href}>
+                <Card className="hover:border-primary hover:shadow-lg transition-all duration-200 h-full">
+                  <CardHeader>
+                    <div className="flex items-start gap-4">
+                      <link.icon className="w-8 h-8 text-primary mt-1" />
+                      <div className="flex flex-col">
+                        <CardTitle>{link.title}</CardTitle>
+                        <CardDescription>{link.description}</CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </>
   );
