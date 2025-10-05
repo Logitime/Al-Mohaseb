@@ -32,6 +32,10 @@ export default function SignupPage() {
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
+    if (password.length < 6) {
+      // You can also show a toast notification here
+      return;
+    }
     initiateEmailSignUp(auth, email, password);
     // Here you would typically also save the user's full name to Firestore
   };
@@ -80,6 +84,9 @@ export default function SignupPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 dir="ltr"
               />
+              <p className="text-xs text-muted-foreground">
+                يجب أن تتكون من 6 أحرف على الأقل.
+              </p>
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
