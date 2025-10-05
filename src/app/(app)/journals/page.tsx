@@ -1,3 +1,5 @@
+'use client';
+
 import { PageHeader } from '@/components/page-header';
 import {
   Accordion,
@@ -24,6 +26,7 @@ import {
 } from '@/components/ui/table';
 import { mockJournalEntries } from '@/lib/data';
 import { PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function JournalsPage() {
   return (
@@ -32,9 +35,11 @@ export default function JournalsPage() {
         title="قيود اليومية"
         description="تسجيل وإدارة جميع الحركات المالية."
         action={
-          <Button>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            إنشاء قيد جديد
+          <Button asChild>
+            <Link href="/journals/new">
+              <PlusCircle className="ml-2 h-4 w-4" />
+              إنشاء قيد جديد
+            </Link>
           </Button>
         }
       />
