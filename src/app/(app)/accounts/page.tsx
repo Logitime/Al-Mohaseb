@@ -100,7 +100,7 @@ export default function AccountsPage() {
                 <TableHead>اسم الحساب</TableHead>
                 <TableHead>النوع</TableHead>
                 <TableHead className="text-left">الرصيد</TableHead>
-                <TableHead className="text-right">إجراءات</TableHead>
+                <TableHead className="text-left">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
