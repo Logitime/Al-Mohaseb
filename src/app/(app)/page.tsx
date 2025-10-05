@@ -21,6 +21,9 @@ import {
 } from '@/components/ui/chart';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { PageHeader } from '@/components/page-header';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 const chartData = [
   { month: 'يناير', revenue: 18600, expenses: 8000 },
@@ -43,6 +46,23 @@ const chartConfig = {
 };
 
 export default function DashboardPage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div>جارٍ التحميل...</div>
+      </div>
+    );
+  }
+
   return (
     <>
       <PageHeader
