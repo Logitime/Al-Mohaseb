@@ -43,7 +43,7 @@ export default function InventoryPage() {
         }
       />
       <Card>
-        <CardHeader>
+        <CardHeader className="text-right">
           <CardTitle>قائمة المنتجات</CardTitle>
           <CardDescription>
             عرض وتعديل جميع المنتجات في المخزون الخاص بك.
