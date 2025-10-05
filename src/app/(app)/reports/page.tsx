@@ -1,7 +1,7 @@
 import { PageHeader } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { BarChart, FileText, Scale, Building } from 'lucide-react';
+import { BarChart, FileText, Scale, Building, LandPlot, Users, BookMarked, WalletCards, TrendingUp, CircleDollarSign } from 'lucide-react';
 import Link from 'next/link';
 
 const reports = [
@@ -18,15 +18,45 @@ const reports = [
     href: '#',
   },
   {
+    title: 'قائمة التدفقات النقدية',
+    description: 'تحليل مصادر واستخدامات النقد خلال فترة.',
+    icon: WalletCards,
+    href: '#',
+  },
+  {
     title: 'كشف حساب',
     description: 'تفصيل الحركات لحساب معين.',
     icon: FileText,
     href: '#',
   },
   {
+    title: 'دفتر الأستاذ العام',
+    description: 'سجل لجميع الحركات المالية لكل الحسابات.',
+    icon: BookMarked,
+    href: '#',
+  },
+  {
     title: 'تقرير مراكز التكلفة',
     description: 'تحليل النفقات والإيرادات حسب مركز التكلفة.',
     icon: Building,
+    href: '#',
+  },
+  {
+    title: 'تقرير أعمار الذمم المدينة',
+    description: 'تحليل الديون المستحقة على العملاء حسب فترة الاستحقاق.',
+    icon: Users,
+    href: '#',
+  },
+   {
+    title: 'ميزان المراجعة',
+    description: 'قائمة بجميع الحسابات وأرصدتها المدينة والدائنة.',
+    icon: TrendingUp,
+    href: '#',
+  },
+  {
+    title: 'تقرير ضريبة القيمة المضافة',
+    description: 'ملخص ضريبة القيمة المضافة للفترة الضريبية.',
+    icon: CircleDollarSign,
     href: '#',
   },
 ];
