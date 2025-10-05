@@ -8,7 +8,6 @@ import {
   Building2,
   BarChart3,
   Users,
-  Settings,
   History,
   FileOutput,
   ArrowRightLeft,
@@ -88,7 +87,7 @@ const NavLink = ({ href, icon: Icon, label, pathname }: { href: string; icon: an
     </Link>
 );
 
-const SubMenu = ({ title, items, pathname }: { title: string, items: typeof operationsSubMenu, pathname: string}) => {
+const SubMenu = ({ title, items, pathname, icon: Icon }: { title: string, items: typeof operationsSubMenu, pathname: string, icon: any}) => {
     const [isOpen, setIsOpen] = useState(items.some(item => pathname.startsWith(item.href)));
     
     return (
@@ -96,7 +95,7 @@ const SubMenu = ({ title, items, pathname }: { title: string, items: typeof oper
             <CollapsibleTrigger asChild>
                 <Button variant="ghost" className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary [&[data-state=open]>svg]:rotate-180">
                     <span className='flex items-center gap-3'>
-                        <items[0].icon className="h-4 w-4" />
+                        <Icon className="h-4 w-4" />
                         {title}
                     </span>
                     <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
@@ -136,11 +135,11 @@ export function SidebarNav({ isMobile = false }: { isMobile?: boolean }) {
       <div className="flex-1 overflow-y-auto">
         <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
           {mainNavItems.map((item) => <NavLink key={item.href} {...item} pathname={pathname} />)}
-          <SubMenu title="العمليات" items={operationsSubMenu} pathname={pathname} />
-          <SubMenu title="المحاسبة" items={accountingSubMenu} pathname={pathname} />
-          <SubMenu title="الجهات" items={entitiesSubMenu} pathname={pathname} />
-          <SubMenu title="التحليل" items={analysisSubMenu} pathname={pathname} />
-          <SubMenu title="الإعدادات" items={settingsSubMenu} pathname={pathname} />
+          <SubMenu title="العمليات" items={operationsSubMenu} pathname={pathname} icon={Receipt} />
+          <SubMenu title="المحاسبة" items={accountingSubMenu} pathname={pathname} icon={GitMerge} />
+          <SubMenu title="الجهات" items={entitiesSubMenu} pathname={pathname} icon={Users} />
+          <SubMenu title="التحليل" items={analysisSubMenu} pathname={pathname} icon={BarChart3} />
+          <SubMenu title="الإعدادات" items={settingsSubMenu} pathname={pathname} icon={Settings} />
         </nav>
       </div>
       <div className="mt-auto p-4 border-t">
