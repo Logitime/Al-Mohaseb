@@ -38,7 +38,7 @@ const AccountRow = ({ account, level }: { account: Account; level: number }) => 
         </TableCell>
         <TableCell className={isParent ? 'font-bold' : ''}>{account.name}</TableCell>
         <TableCell>{account.type}</TableCell>
-        <TableCell className="font-mono text-left">
+        <TableCell className="font-mono text-right">
           {account.balance.toLocaleString('ar-SA', {
             style: 'currency',
             currency: 'SAR',
@@ -96,11 +96,11 @@ export default function AccountsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>الرمز</TableHead>
-                <TableHead>اسم الحساب</TableHead>
-                <TableHead>النوع</TableHead>
-                <TableHead className="text-left">الرصيد</TableHead>
-                <TableHead className="text-left">إجراءات</TableHead>
+                <TableHead className="text-right">الرمز</TableHead>
+                <TableHead className="text-right">اسم الحساب</TableHead>
+                <TableHead className="text-right">النوع</TableHead>
+                <TableHead className="text-right">الرصيد</TableHead>
+                <TableHead className="text-right">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
