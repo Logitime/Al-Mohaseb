@@ -1,0 +1,113 @@
+import { PageHeader } from '@/components/page-header';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { mockJournalEntries } from '@/lib/data';
+import { PlusCircle } from 'lucide-react';
+
+export default function JournalsPage() {
+  return (
+    <>
+      <PageHeader
+        title="قيود اليومية"
+        description="تسجيل وإدارة جميع الحركات المالية."
+        action={
+          <Button>
+            <PlusCircle className="ml-2 h-4 w-4" />
+            إنشاء قيد جديد
+          </Button>
+        }
+      />
+      <Card>
+        <CardHeader>
+          <CardTitle>سجل القيود</CardTitle>
+          <CardDescription>
+            عرض وتصفح قيود اليومية المسجلة.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Accordion type="single" collapsible className="w-full">
+            {mockJournalEntries.map((entry) => (
+              <AccordionItem key={entry.id} value={entry.id}>
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-4 text-sm w-full">
+                    <div className="font-medium flex-1 text-right">
+                      <Badge variant="outline">{entry.id}</Badge>
+                    </div>
+                    <div className="flex-1 text-right">{entry.date}</div>
+                    <div className="hidden text-muted-foreground md:block flex-[3_3_0%] text-right">
+                      {entry.description}
+                    </div>
+                    <div className="font-mono flex-1 text-left">
+                      {entry.totalAmount.toLocaleString('ar-SA', {
+                        style: 'currency',
+                        currency: 'SAR',
+                      })}
+                    </div>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="p-4 bg-muted/50 rounded-md border">
+                    <h4 className="font-semibold mb-2">تفاصيل القيد:</h4>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>الحساب</TableHead>
+                          <TableHead className="text-left">مدين</TableHead>
+                          <TableHead className="text-left">دائن</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {entry.details.map((detail, index) => (
+                          <TableRow key={index}>
+                            <TableCell>{detail.accountName}</TableCell>
+                            <TableCell className="text-left font-mono">
+                              {detail.debit > 0
+                                ? detail.debit.toLocaleString('ar-SA', {
+                                    style: 'currency',
+                                    currency: 'SAR',
+                                  })
+                                : '-'}
+                            </TableCell>
+                            <TableCell className="text-left font-mono">
+                              {detail.credit > 0
+                                ? detail.credit.toLocaleString('ar-SA', {
+                                    style: 'currency',
+                                    currency: 'SAR',
+                                  })
+                                : '-'}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </CardContent>
+      </Card>
+    </>
+  );
+}

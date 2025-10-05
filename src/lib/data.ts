@@ -1,0 +1,101 @@
+import { Account, AuditLog, Client, CostCenter, JournalEntry } from './types';
+
+export const mockAccounts: Account[] = [
+  { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
+  { id: '11', code: '1100', name: 'الأصول المتداولة', type: 'أصول', balance: 75000, parentId: '1' },
+  { id: '111', code: '1110', name: 'النقدية', type: 'أصول', balance: 25000, parentId: '11' },
+  { id: '112', code: '1120', name: 'الذمم المدينة', type: 'أصول', balance: 50000, parentId: '11' },
+  { id: '12', code: '1200', name: 'الأصول الثابتة', type: 'أصول', balance: 75000, parentId: '1' },
+  { id: '121', code: '1210', name: 'المباني', type: 'أصول', balance: 60000, parentId: '12' },
+  { id: '122', code: '1220', name: 'السيارات', type: 'أصول', balance: 15000, parentId: '12' },
+  { id: '2', code: '2000', name: 'الخصوم', type: 'خصوم', balance: 50000, parentId: null },
+  { id: '21', code: '2100', name: 'الخصوم المتداولة', type: 'خصوم', balance: 50000, parentId: '2' },
+  { id: '211', code: '2110', name: 'الذمم الدائنة', type: 'خصوم', balance: 50000, parentId: '21' },
+  { id: '3', code: '3000', name: 'حقوق الملكية', type: 'حقوق ملكية', balance: 100000, parentId: null },
+  { id: '31', code: '3100', name: 'رأس المال', type: 'حقوق ملكية', balance: 100000, parentId: '3' },
+  { id: '4', code: '4000', name: 'الإيرادات', type: 'إيرادات', balance: 200000, parentId: null },
+  { id: '41', code: '4100', name: 'إيرادات المبيعات', type: 'إيرادات', balance: 200000, parentId: '4' },
+  { id: '5', code: '5000', name: 'المصروفات', type: 'مصروفات', balance: 80000, parentId: null },
+  { id: '51', code: '5100', name: 'مصروفات الرواتب', type: 'مصروفات', balance: 50000, parentId: '5' },
+  { id: '52', code: '5200', name: 'مصروفات إيجار', type: 'مصروفات', balance: 30000, parentId: '5' },
+];
+
+export const mockJournalEntries: JournalEntry[] = [
+  {
+    id: 'Q-001',
+    date: '2024-05-01',
+    description: 'دفع رواتب الموظفين لشهر أبريل',
+    totalAmount: 50000,
+    details: [
+      { accountName: 'مصروفات الرواتب', debit: 50000, credit: 0 },
+      { accountName: 'النقدية', debit: 0, credit: 50000 },
+    ],
+  },
+  {
+    id: 'Q-002',
+    date: '2024-05-05',
+    description: 'تحصيل مبلغ من عميل',
+    totalAmount: 10000,
+    details: [
+      { accountName: 'النقدية', debit: 10000, credit: 0 },
+      { accountName: 'الذمم المدينة', debit: 0, credit: 10000 },
+    ],
+  },
+  {
+    id: 'Q-003',
+    date: '2024-05-10',
+    description: 'شراء أثاث مكتبي',
+    totalAmount: 5000,
+    details: [
+        { accountName: 'الأصول الثابتة', debit: 5000, credit: 0 },
+        { accountName: 'الذمم الدائنة', debit: 0, credit: 5000 },
+    ]
+  },
+  {
+    id: 'Q-004',
+    date: '2024-05-15',
+    description: 'فاتورة مبيعات لشركة الأمل',
+    totalAmount: 25000,
+    details: [
+        { accountName: 'الذمم المدينة', debit: 25000, credit: 0 },
+        { accountName: 'إيرادات المبيعات', debit: 0, credit: 25000 },
+    ]
+  },
+];
+
+export const mockCostCenters: CostCenter[] = [
+    { id: 'CC-1', code: '101', name: 'مشروع تطوير الموقع' },
+    { id: 'CC-2', code: '102', name: 'حملة التسويق الرقمي' },
+    { id: 'CC-3', code: '201', name: 'قسم المبيعات' },
+    { id: 'CC-4', code: '202', name: 'قسم الدعم الفني' },
+];
+
+export const mockClients: Client[] = [
+    { id: 'C-1', name: 'شركة الأمل للتجارة', email: 'amal@example.com', createdAt: '2023-01-15' },
+    { id: 'C-2', name: 'مؤسسة النجاح للمقاولات', email: 'najah@example.com', createdAt: '2023-02-20' },
+    { id: 'C-3', name: 'مجموعة المستقبل القابضة', email: 'future@example.com', createdAt: '2023-03-10' },
+    { id: 'C-4', name: 'شركاء الإبداع للاستشارات', email: 'creative@example.com', createdAt: '2023-04-05' },
+];
+
+export const mockAuditLogs: AuditLog[] = [
+  { id: 'A-1', date: '2024-05-20 10:00', user: 'أحمد المصري', action: 'إنشاء', details: 'أنشأ العميل "شركة الأمل للتجارة"' },
+  { id: 'A-2', date: '2024-05-20 11:30', user: 'أحمد المصري', action: 'تعديل', details: 'عدل رصيد حساب "النقدية"' },
+  { id: 'A-3', date: '2024-05-21 09:00', user: 'فاطمة علي', action: 'حذف', details: 'حذف مركز التكلفة "مشروع قديم"' },
+  { id: 'A-4', date: '2024-05-21 14:15', user: 'أحمد المصري', action: 'إنشاء', details: 'أنشأ قيد اليومية "Q-004"' },
+  { id: 'A-5', date: '2024-05-22 16:45', user: 'فاطمة علي', action: 'عرض', details: 'عرض تقرير "الميزانية العمومية"' },
+];
+
+export const buildAccountTree = (accounts: Account[]): Account[] => {
+  const accountMap = new Map(accounts.map(acc => [acc.id, { ...acc, children: [] }]));
+  const tree: Account[] = [];
+
+  accountMap.forEach(account => {
+    if (account.parentId && accountMap.has(account.parentId)) {
+      accountMap.get(account.parentId)!.children!.push(account);
+    } else {
+      tree.push(account);
+    }
+  });
+
+  return tree;
+};
