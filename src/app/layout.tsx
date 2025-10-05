@@ -6,7 +6,7 @@ import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'Al-Mohaseb',
-  description: 'نظام محاسبة عربي حديث',
+  description: 'نظام محاسبي عربي حديث لإدارة المبيعات، المشتريات، المخزون، والعمليات المالية بكفاءة.',
 };
 
 export default function RootLayout({
