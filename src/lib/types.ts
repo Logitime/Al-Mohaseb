@@ -91,4 +91,28 @@ export type GeneralLedgerReport = {
     openingBalance: number;
     closingBalance: number;
     entries: GeneralLedgerEntry[];
-}
+};
+
+export type SalesBill = {
+  id: string;
+  date: string;
+  clientName: string;
+  totalAmount: number;
+  status: 'draft' | 'sent' | 'paid' | 'overdue';
+};
+
+export type PurchaseInvoice = {
+  id: string;
+  date: string;
+  vendorName: string;
+  totalAmount: number;
+  status: 'draft' | 'pending' | 'paid' | 'overdue';
+};
+
+export type BankAccount = {
+  id: string;
+  bankName: string;
+  accountNumber: string;
+  balance: number;
+  currency: 'SAR';
+};

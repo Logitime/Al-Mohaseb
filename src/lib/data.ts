@@ -1,4 +1,4 @@
-import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport } from './types';
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
@@ -139,6 +139,27 @@ export const mockGeneralLedger: GeneralLedgerReport = {
         { id: 'TR-6', date: '2024-05-20', description: 'تحصيل من عميل', debit: 25000, credit: 0, balance: 25000 },
     ]
 };
+
+export const mockSalesBills: SalesBill[] = [
+    { id: 'BILL-001', date: '2024-05-15', clientName: 'شركة الأمل للتجارة', totalAmount: 25000, status: 'sent' },
+    { id: 'BILL-002', date: '2024-05-18', clientName: 'مؤسسة النجاح للمقاولات', totalAmount: 15000, status: 'paid' },
+    { id: 'BILL-003', date: '2024-04-20', clientName: 'مجموعة المستقبل القابضة', totalAmount: 10000, status: 'overdue' },
+    { id: 'BILL-004', date: '2024-05-25', clientName: 'شركاء الإبداع للاستشارات', totalAmount: 5000, status: 'draft' },
+];
+
+export const mockPurchaseInvoices: PurchaseInvoice[] = [
+    { id: 'INV-001', date: '2024-05-10', vendorName: 'مورد الإلكترونيات الحديثة', totalAmount: 5000, status: 'paid' },
+    { id: 'INV-002', date: '2024-05-12', vendorName: 'شركة الأثاث المكتبي', totalAmount: 8000, status: 'pending' },
+    { id: 'INV-003', date: '2024-04-15', vendorName: 'مورد مواد البناء', totalAmount: 12000, status: 'overdue' },
+    { id: 'INV-004', date: '2024-05-22', vendorName: 'وكالة الإعلانات الذكية', totalAmount: 3500, status: 'draft' },
+];
+
+export const mockBankAccounts: BankAccount[] = [
+    { id: 'BA-1', bankName: 'بنك الرياض', accountNumber: '... **** **** 1234', balance: 150000, currency: 'SAR' },
+    { id: 'BA-2', bankName: 'البنك الأهلي السعودي', accountNumber: '... **** **** 5678', balance: 275000, currency: 'SAR' },
+    { id: 'BA-3', bankName: 'مصرف الراجحي', accountNumber: '... **** **** 9012', balance: 85000, currency: 'SAR' },
+];
+
 
 export const buildAccountTree = (accounts: Account[]): Account[] => {
   const accountMap = new Map(accounts.map(acc => [acc.id, { ...acc, children: [] }]));

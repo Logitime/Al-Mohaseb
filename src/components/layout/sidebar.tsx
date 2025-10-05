@@ -17,6 +17,9 @@ import {
   BadgePercent,
   RefreshCcw,
   Users2,
+  ShoppingCart,
+  Landmark,
+  Receipt,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -28,6 +31,9 @@ import Image from 'next/image';
 
 const mainNavItems = [
   { href: '/', icon: Home, label: 'الرئيسية' },
+  { href: '/sales', icon: Receipt, label: 'المبيعات' },
+  { href: '/purchases', icon: ShoppingCart, label: 'المشتريات' },
+  { href: '/banks', icon: Landmark, label: 'البنوك' },
   { href: '/accounts', icon: GitMerge, label: 'شجرة الحسابات' },
   { href: '/journals', icon: BookText, label: 'قيود اليومية' },
   { href: '/payment-vouchers', icon: FileOutput, label: 'سندات الصرف' },
