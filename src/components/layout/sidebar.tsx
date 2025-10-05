@@ -20,6 +20,7 @@ import {
   ShoppingCart,
   Landmark,
   Receipt,
+  Package,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -33,6 +34,7 @@ const mainNavItems = [
   { href: '/', icon: Home, label: 'الرئيسية' },
   { href: '/sales', icon: Receipt, label: 'المبيعات' },
   { href: '/purchases', icon: ShoppingCart, label: 'المشتريات' },
+  { href: '/inventory', icon: Package, label: 'المخزون' },
   { href: '/banks', icon: Landmark, label: 'البنوك' },
   { href: '/accounts', icon: GitMerge, label: 'شجرة الحسابات' },
   { href: '/journals', icon: BookText, label: 'قيود اليومية' },

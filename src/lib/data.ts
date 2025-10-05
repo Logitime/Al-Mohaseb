@@ -1,10 +1,11 @@
-import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount } from './types';
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport, SalesBill, PurchaseInvoice, BankAccount, InventoryItem } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
   { id: '11', code: '1100', name: 'الأصول المتداولة', type: 'أصول', balance: 75000, parentId: '1' },
   { id: '111', code: '1110', name: 'النقدية', type: 'أصول', balance: 25000, parentId: '11' },
   { id: '112', code: '1120', name: 'الذمم المدينة', type: 'أصول', balance: 50000, parentId: '11' },
+  { id: '113', code: '1130', name: 'المخزون', type: 'أصول', balance: 0, parentId: '11' },
   { id: '12', code: '1200', name: 'الأصول الثابتة', type: 'أصول', balance: 75000, parentId: '1' },
   { id: '121', code: '1210', name: 'المباني', type: 'أصول', balance: 60000, parentId: '12' },
   { id: '122', code: '1220', name: 'السيارات', type: 'أصول', balance: 15000, parentId: '12' },
@@ -18,6 +19,14 @@ export const mockAccounts: Account[] = [
   { id: '5', code: '5000', name: 'المصروفات', type: 'مصروفات', balance: 80000, parentId: null },
   { id: '51', code: '5100', name: 'مصروفات الرواتب', type: 'مصروفات', balance: 50000, parentId: '5' },
   { id: '52', code: '5200', name: 'مصروفات إيجار', type: 'مصروفات', balance: 30000, parentId: '5' },
+  { id: '53', code: '5300', name: 'تكلفة البضاعة المباعة', type: 'مصروفات', balance: 0, parentId: '5' },
+];
+
+export const mockInventoryItems: InventoryItem[] = [
+    { id: 'ITEM-001', sku: 'LP-G15-01', name: 'لابتوب ديل G15', description: 'لابتوب ألعاب بمعالج إنتل i7 وكرت شاشة RTX 3060', quantity: 15, costPrice: 4500, sellingPrice: 5500 },
+    { id: 'ITEM-002', sku: 'KB-LGT-01', name: 'كيبورد لوجيتك لاسلكي', description: 'كيبورد ميكانيكي لاسلكي بإضاءة RGB', quantity: 30, costPrice: 350, sellingPrice: 499 },
+    { id: 'ITEM-003', sku: 'MS-LGT-MX', name: 'ماوس لوجيتك MX Master 3S', description: 'ماوس احترافي لاسلكي للمصممين والمطورين', quantity: 25, costPrice: 400, sellingPrice: 550 },
+    { id: 'ITEM-004', sku: 'MN-SAM-32', name: 'شاشة سامسونج 32 بوصة', description: 'شاشة منحنية 4K UHD بتردد 144Hz', quantity: 10, costPrice: 2200, sellingPrice: 2800 },
 ];
 
 export const mockJournalEntries: JournalEntry[] = [

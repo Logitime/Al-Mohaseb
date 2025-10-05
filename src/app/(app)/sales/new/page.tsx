@@ -45,7 +45,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { mockClients } from '@/lib/data';
+import { mockClients, mockInventoryItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
@@ -57,7 +57,7 @@ const salesBillSchema = z.object({
   items: z
     .array(
       z.object({
-        description: z.string().min(1, 'الوصف مطلوب.'),
+        itemId: z.string().min(1, 'المنتج مطلوب.'),
         quantity: z.coerce.number().min(1, 'الكمية مطلوبة.'),
         unitPrice: z.coerce.number().min(0.01, 'السعر مطلوب.'),
       })
@@ -75,7 +75,7 @@ export default function NewSalesBillPage() {
     defaultValues: {
       date: new Date(),
       clientId: '',
-      items: [{ description: '', quantity: 1, unitPrice: 0 }],
+      items: [{ itemId: '', quantity: 1, unitPrice: 0 }],
     },
   });
 
@@ -94,14 +94,23 @@ export default function NewSalesBillPage() {
   };
   
   const items = form.watch('items');
+
+  // When an item is selected, update its unit price to the selling price
+  const selectedItems = form.watch('items');
+  useEffect(() => {
+    selectedItems.forEach((selectedItem, index) => {
+      const inventoryItem = mockInventoryItems.find(i => i.id === selectedItem.itemId);
+      if (inventoryItem && inventoryItem.sellingPrice !== selectedItem.unitPrice) {
+        form.setValue(`items.${index}.unitPrice`, inventoryItem.sellingPrice);
+      }
+    });
+  }, [selectedItems, form]);
+
+
   const subtotal = items.reduce((acc, item) => acc + (item.quantity || 0) * (item.unitPrice || 0), 0);
   const vat = subtotal * 0.15;
   const total = subtotal + vat;
   
-  useEffect(() => {
-     // This effect can be used to sync individual item totals if needed
-  }, [items]);
-
 
   return (
     <Form {...form}>
@@ -191,7 +200,7 @@ export default function NewSalesBillPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-2/5">الوصف</TableHead>
+                    <TableHead className="w-2/5">المنتج</TableHead>
                     <TableHead>الكمية</TableHead>
                     <TableHead>سعر الوحدة</TableHead>
                     <TableHead>الإجمالي</TableHead>
@@ -205,7 +214,26 @@ export default function NewSalesBillPage() {
                     return (
                         <TableRow key={field.id}>
                         <TableCell>
-                            <FormField control={form.control} name={`items.${index}.description`} render={({ field }) => (<Input {...field} placeholder="وصف المنتج أو الخدمة" />)} />
+                             <FormField
+                                control={form.control}
+                                name={`items.${index}.itemId`}
+                                render={({ field }) => (
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} dir="rtl">
+                                    <FormControl>
+                                        <SelectTrigger>
+                                        <SelectValue placeholder="اختر منتج" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {mockInventoryItems.map((item) => (
+                                        <SelectItem key={item.id} value={item.id}>
+                                            {item.name}
+                                        </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                )}
+                            />
                         </TableCell>
                         <TableCell>
                             <FormField control={form.control} name={`items.${index}.quantity`} render={({ field }) => (<Input type="number" {...field} dir="ltr" />)} />
@@ -226,7 +254,7 @@ export default function NewSalesBillPage() {
                   })}
                 </TableBody>
               </Table>
-              <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })} >
+              <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => append({ itemId: '', quantity: 1, unitPrice: 0 })} >
                 <PlusCircle className="ml-2 h-4 w-4" />
                 إضافة بند
               </Button>

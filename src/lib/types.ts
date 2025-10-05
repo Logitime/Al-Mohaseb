@@ -103,6 +103,7 @@ export type SalesBill = {
 };
 
 export type SalesBillItem = {
+    itemId: string;
     description: string;
     quantity: number;
     unitPrice: number;
@@ -119,6 +120,7 @@ export type PurchaseInvoice = {
 };
 
 export type PurchaseInvoiceItem = {
+    itemId: string;
     description: string;
     quantity: number;
     unitPrice: number;
@@ -132,4 +134,14 @@ export type BankAccount = {
   accountNumber: string;
   balance: number;
   currency: 'SAR';
+};
+
+export type InventoryItem = {
+  id: string;
+  sku: string;
+  name: string;
+  description: string;
+  quantity: number;
+  costPrice: number;
+  sellingPrice: number;
 };

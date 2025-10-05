@@ -30,7 +30,23 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
+import { mockInventoryItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
@@ -42,7 +58,7 @@ const purchaseInvoiceSchema = z.object({
   items: z
     .array(
       z.object({
-        description: z.string().min(1, 'الوصف مطلوب.'),
+        itemId: z.string().min(1, 'المنتج مطلوب.'),
         quantity: z.coerce.number().min(1, 'الكمية مطلوبة.'),
         unitPrice: z.coerce.number().min(0.01, 'السعر مطلوب.'),
       })
@@ -60,7 +76,7 @@ export default function NewPurchaseInvoicePage() {
     defaultValues: {
       date: new Date(),
       vendorName: '',
-      items: [{ description: '', quantity: 1, unitPrice: 0 }],
+      items: [{ itemId: '', quantity: 1, unitPrice: 0 }],
     },
   });
 
@@ -163,7 +179,7 @@ export default function NewPurchaseInvoicePage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-2/5">الوصف</TableHead>
+                    <TableHead className="w-2/5">المنتج</TableHead>
                     <TableHead>الكمية</TableHead>
                     <TableHead>سعر الوحدة</TableHead>
                     <TableHead>الإجمالي</TableHead>
@@ -177,7 +193,26 @@ export default function NewPurchaseInvoicePage() {
                     return (
                         <TableRow key={field.id}>
                         <TableCell>
-                            <FormField control={form.control} name={`items.${index}.description`} render={({ field }) => (<Input {...field} placeholder="وصف المنتج أو الخدمة" />)} />
+                            <FormField
+                                control={form.control}
+                                name={`items.${index}.itemId`}
+                                render={({ field }) => (
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} dir="rtl">
+                                    <FormControl>
+                                        <SelectTrigger>
+                                        <SelectValue placeholder="اختر منتج" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {mockInventoryItems.map((item) => (
+                                        <SelectItem key={item.id} value={item.id}>
+                                            {item.name}
+                                        </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                )}
+                            />
                         </TableCell>
                         <TableCell>
                             <FormField control={form.control} name={`items.${index}.quantity`} render={({ field }) => (<Input type="number" {...field} dir="ltr" />)} />
@@ -198,7 +233,7 @@ export default function NewPurchaseInvoicePage() {
                   })}
                 </TableBody>
               </Table>
-              <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })} >
+              <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => append({ itemId: '', quantity: 1, unitPrice: 0 })} >
                 <PlusCircle className="ml-2 h-4 w-4" />
                 إضافة بند
               </Button>
@@ -227,4 +262,3 @@ export default function NewPurchaseInvoicePage() {
     </Form>
   );
 }
-
