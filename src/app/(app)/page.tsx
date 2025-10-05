@@ -13,6 +13,7 @@ import {
   ArrowUp,
   Receipt,
   Banknote,
+  ShoppingCart,
 } from 'lucide-react';
 import {
   ChartContainer,
@@ -100,26 +101,26 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">صافي الدخل</CardTitle>
-            <Banknote className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">
+              فواتير المبيعات (هذا الشهر)
+            </CardTitle>
+            <Receipt className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">120,000.00 ر.س</div>
-            <p className="text-xs text-muted-foreground">
-              +15.2% هذا الربع
-            </p>
+            <div className="text-2xl font-bold">55,000.00 ر.س</div>
+            <p className="text-xs text-muted-foreground">+12 فاتورة جديدة</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">الرصيد النقدي</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">
+              فواتير المشتريات (هذا الشهر)
+            </CardTitle>
+            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">25,000.00 ر.س</div>
-            <p className="text-xs text-muted-foreground">
-              -10.3% عن الشهر الماضي
-            </p>
+            <div className="text-2xl font-bold">28,500.00 ر.س</div>
+            <p className="text-xs text-muted-foreground">+8 فواتير جديدة</p>
           </CardContent>
         </Card>
       </div>

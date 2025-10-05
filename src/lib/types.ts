@@ -99,7 +99,15 @@ export type SalesBill = {
   clientName: string;
   totalAmount: number;
   status: 'draft' | 'sent' | 'paid' | 'overdue';
+  items?: SalesBillItem[];
 };
+
+export type SalesBillItem = {
+    description: string;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+}
 
 export type PurchaseInvoice = {
   id: string;
@@ -107,7 +115,16 @@ export type PurchaseInvoice = {
   vendorName: string;
   totalAmount: number;
   status: 'draft' | 'pending' | 'paid' | 'overdue';
+  items?: PurchaseInvoiceItem[];
 };
+
+export type PurchaseInvoiceItem = {
+    description: string;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+}
+
 
 export type BankAccount = {
   id: string;
