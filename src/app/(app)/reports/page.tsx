@@ -21,7 +21,7 @@ const reports = [
     title: 'قائمة التدفقات النقدية',
     description: 'تحليل مصادر واستخدامات النقد خلال فترة.',
     icon: WalletCards,
-    href: '#',
+    href: '/reports/cash-flow',
   },
   {
     title: 'كشف حساب',
@@ -33,7 +33,7 @@ const reports = [
     title: 'دفتر الأستاذ العام',
     description: 'سجل لجميع الحركات المالية لكل الحسابات.',
     icon: BookMarked,
-    href: '#',
+    href: '/reports/general-ledger',
   },
   {
     title: 'تقرير مراكز التكلفة',
@@ -45,7 +45,7 @@ const reports = [
     title: 'تقرير أعمار الذمم المدينة',
     description: 'تحليل الديون المستحقة على العملاء حسب فترة الاستحقاق.',
     icon: Users,
-    href: '#',
+    href: '/reports/accounts-receivable-aging',
   },
    {
     title: 'ميزان المراجعة',

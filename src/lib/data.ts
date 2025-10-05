@@ -1,4 +1,4 @@
-import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher } from './types';
+import { Account, AuditLog, Client, CostCenter, JournalEntry, PaymentVoucher, CashFlowStatement, ARAgingReport, GeneralLedgerReport } from './types';
 
 export const mockAccounts: Account[] = [
   { id: '1', code: '1000', name: 'الأصول', type: 'أصول', balance: 150000, parentId: null },
@@ -92,6 +92,49 @@ export const mockPaymentVouchers: PaymentVoucher[] = [
     { id: 'PV-004', date: '2024-05-12', payee: 'خدمات الإنترنت', amount: 300, description: 'فاتورة الإنترنت', paymentMethod: 'تحويل بنكي' },
 ];
 
+export const mockCashFlow: CashFlowStatement = {
+  operating: [
+    { description: 'المتحصلات من العملاء', amount: 35000 },
+    { description: 'المدفوعات للموردين والموظفين', amount: -25000 },
+    { description: 'مدفوعات أخرى', amount: -2250 }
+  ],
+  investing: [
+    { description: 'شراء أصول ثابتة', amount: -5000 }
+  ],
+  financing: [
+    { description: 'توزيعات أرباح', amount: -10000 }
+  ],
+  netCashFlow: -7250,
+  openingBalance: 32250,
+  closingBalance: 25000
+};
+
+export const mockARAging: ARAgingReport = {
+  customers: [
+    { id: 'C-1', name: 'شركة الأمل للتجارة', total: 25000, buckets: { '0': 10000, '1-30': 15000, '31-60': 0, '61-90': 0, '90+': 0 } },
+    { id: 'C-2', name: 'مؤسسة النجاح للمقاولات', total: 15000, buckets: { '0': 0, '1-30': 5000, '31-60': 10000, '61-90': 0, '90+': 0 } },
+    { id: 'C-3', name: 'مجموعة المستقبل القابضة', total: 10000, buckets: { '0': 0, '1-30': 0, '31-60': 0, '61-90': 10000, '90+': 0 } },
+    { id: 'C-4', name: 'شركاء الإبداع للاستشارات', total: 5000, buckets: { '0': 0, '1-30': 0, '31-60': 0, '61-90': 0, '90+': 5000 } },
+  ],
+  totals: {
+    total: 55000,
+    buckets: { '0': 10000, '1-30': 20000, '31-60': 10000, '61-90': 10000, '90+': 5000 }
+  }
+};
+
+export const mockGeneralLedger: GeneralLedgerReport = {
+    accountName: 'النقدية',
+    openingBalance: 32250,
+    closingBalance: 25000,
+    entries: [
+        { id: 'TR-1', date: '2024-05-01', description: 'دفع رواتب الموظفين', debit: 0, credit: 50000, balance: -17750 },
+        { id: 'TR-2', date: '2024-05-03', description: 'مدفوعات فواتير', debit: 0, credit: 2250, balance: -20000 },
+        { id: 'TR-3', date: '2024-05-05', description: 'تحصيل من العملاء', debit: 35000, credit: 0, balance: 15000 },
+        { id: 'TR-4', date: '2024-05-10', description: 'توزيعات أرباح', debit: 0, credit: 10000, balance: 5000 },
+        { id: 'TR-5', date: '2024-05-15', description: 'شراء أصول', debit: 0, credit: 5000, balance: 0 },
+        { id: 'TR-6', date: '2024-05-20', description: 'تحصيل من عميل', debit: 25000, credit: 0, balance: 25000 },
+    ]
+};
 
 export const buildAccountTree = (accounts: Account[]): Account[] => {
   const accountMap = new Map(accounts.map(acc => [acc.id, { ...acc, children: [] }]));

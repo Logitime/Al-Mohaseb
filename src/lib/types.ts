@@ -51,3 +51,43 @@ export type PaymentVoucher = {
   description: string;
   paymentMethod: 'نقداً' | 'شيك' | 'تحويل بنكي';
 };
+
+export type CashFlowStatement = {
+    operating: { description: string; amount: number }[];
+    investing: { description: string; amount: number }[];
+    financing: { description: string; amount: number }[];
+    netCashFlow: number;
+    openingBalance: number;
+    closingBalance: number;
+};
+
+export type AgingBucket = '0' | '1-30' | '31-60' | '61-90' | '90+';
+
+export type ARAgingReport = {
+    customers: {
+        id: string;
+        name: string;
+        total: number;
+        buckets: Record<AgingBucket, number>;
+    }[];
+    totals: {
+        total: number;
+        buckets: Record<AgingBucket, number>;
+    }
+};
+
+export type GeneralLedgerEntry = {
+    id: string;
+    date: string;
+    description: string;
+    debit: number;
+    credit: number;
+    balance: number;
+};
+
+export type GeneralLedgerReport = {
+    accountName: string;
+    openingBalance: number;
+    closingBalance: number;
+    entries: GeneralLedgerEntry[];
+}
